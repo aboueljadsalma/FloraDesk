@@ -210,18 +210,17 @@
                     <label for="categorie-plante" class="block mb-2 font-medium ">Catégorie</label>
                     <select id="categorie-plante"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
-                        <option value="">Choisir une catégorie</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Aromatique">Aromatique</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
                         <option value="Succulente">Succulente</option>
+                        <option value="Aurnementale">Plante Ornementale</option>
                     </select>
                 </div>
                 <div>
                     <label for="exposition-plante" class="block mb-2 font-medium" >Exposition</label>
 
                     <select id="exposition-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
-                        <option value="">Choisir une exposition</option>
                         <option value="Plein soleil">Plein soleil</option>
                         <option value="Lumière indirecte">Lumière indirecte</option>
                         <option value="Mi-ombre">Mi-ombre</option>
@@ -234,7 +233,6 @@
                     <label for="arrosage-plante" class="block mb-2 font-medium" >Arrosage</label>
                     
                     <select  id="arrosage-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
-                        <option value="">Choisir une fréquence d'arrosage</option>
                         <option value="Faible">Faible</option>
                         <option value="Modéré">Modéré</option>
                         <option value="Fréquent">Fréquent</option>
@@ -259,7 +257,7 @@
                     <input type="url" id="image-plante"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
-                <input type="text" id="message-error">
+                <p id="message-error" class="text-red-500 whitespace-nowrap"></p>
 
                 <div class="col-span-2 mt-3">
                     <button type="submit" id="bouton-enregistrer"

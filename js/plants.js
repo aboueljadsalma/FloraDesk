@@ -75,8 +75,14 @@ fermeture.addEventListener("click", function(){
     formulaire.classList.add('hidden');
 });
 
+const msgError =document.querySelector('#message-error')
+
 add.addEventListener("click",()=>{
-    let plante = {
+    if(regex(nomP.value, nomS.value, prix.value, quantité.value)!==true){
+        msgError.textContent = regex(nomP.value, nomS.value, prix.value, quantité.value);
+    }else{
+        msgError.textContent='';
+        let plante = {
         id: Date.now(),
         name: nomP.value,
         scientificName:nomS.value,
@@ -89,4 +95,23 @@ add.addEventListener("click",()=>{
     };
     plantes.unshift(plante);
     afficherPlantes();
+    formulaire.classList.add('hidden');
+    }
 });
+
+function regex(nomP, nomS, prix, quantité){
+    const regexprix=/^\d+([.,]\d{1,2})?$/;
+    const regexnom= /^[a-zA-ZÀ-ÿ\s-]+$/
+    const regexquantité= /^[1-9][0-9]*$|^0$/
+    if(!regexnom.test(nomP.trim()) || nomP===''){
+        return "le nom que vous entrez est invalide"
+    }else if(!nomS.trim() || !regexnom.test(nomS.trim())){
+        return "le nom scientifique que vous entrez est invalide"
+    }else if(!prix.trim() || !regexprix.test(prix.trim())){
+        return "le prix que vous entrez est invalide"
+    }else if(!quantité.trim()||!regexquantité.test(quantité.trim())){
+        return "la quntité  que vous entrez est invalide"
+    }else{
+        return true
+    }
+ };
