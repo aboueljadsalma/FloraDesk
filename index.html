@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
@@ -13,7 +12,7 @@
 
     <div class="flex min-h-screen">
 
-        <aside class="w-64 bg-green-900 text-white p-6 flex flex-col">
+        <aside class="fixed top-0 left-0 w-64 h-screen bg-green-900 text-white p-6 flex flex-col">
 
             <div class="text-center mb-8">
                 <img src="./assets/img/logo.png" alt="FloraDesk" class="w-32 h-auto mx-auto">
@@ -42,7 +41,7 @@
 
         </aside>
 
-        <main class="flex-1 p-8">
+        <main class="flex-1 p-8 ml-64">
 
             <header class="flex items-center justify-between mb-8">
                 <div>
@@ -91,11 +90,6 @@
                         <h2 class="text-2xl font-bold text-green-950">Inventaire</h2>
                         <p class="text-gray-500 mt-1">Gérez les plantes de votre pépinière</p>
                     </div>
-
-                    <button id="bouton-ajouter-inventaire"
-                        class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
-                        Ajouter une plante
-                    </button>
                 </div>
 
                 <div class="bg-white p-6 rounded-xl shadow-sm">
@@ -171,16 +165,11 @@
 
                     </form>
 
-                    <div id="resultat-meteo" class="mt-6">
-
-                    </div>
-
+                    <div id="resultat-meteo" class="mt-6"></div>
                 </div>
-
             </section>
-
         </main>
-
+    
     </div>
 
     <section id="section-formulaire"
@@ -196,7 +185,7 @@
 
                 <button id="bouton-fermer" type="button"
                     class="text-gray-500 text-2xl hover:text-red-600">
-                    Fermer
+                    X
                 </button>
 
             </div>
@@ -206,66 +195,71 @@
                 <input type="hidden" id="identifiant-plante">
 
                 <div class="col-span-2">
-                    <label for="nom-plante" class="block mb-2 font-medium">Nom de la plante</label>
+                    <label for="nom-plante" class="block mb-2 font-medium ">Nom de la plante</label>
                     <input type="text" id="nom-plante"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
                 <div class="col-span-2">
-                    <label for="nom-scientifique" class="block mb-2 font-medium">Nom scientifique</label>
+                    <label for="nom-scientifique" class="block mb-2 font-medium" >Nom scientifique</label>
                     <input type="text" id="nom-scientifique"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
                 <div>
-                    <label for="categorie-plante" class="block mb-2 font-medium">Catégorie</label>
+                    <label for="categorie-plante" class="block mb-2 font-medium ">Catégorie</label>
                     <select id="categorie-plante"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
-                        <option value="">Choisir</option>
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                        <option value="">Choisir une catégorie</option>
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Aromatique">Aromatique</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
                         <option value="Succulente">Succulente</option>
                     </select>
                 </div>
-
                 <div>
-                    <label for="exposition-plante" class="block mb-2 font-medium">Exposition</label>
-                    <input type="text" id="exposition-plante"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                    <label for="exposition-plante" class="block mb-2 font-medium" >Exposition</label>
+
+                    <select id="exposition-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                        <option value="">Choisir une exposition</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                         <option value="Ombre">Ombre</option>
+
+                    </select>
                 </div>
 
                 <div>
-                    <label for="arrosage-plante" class="block mb-2 font-medium">Arrosage</label>
-                    <input type="text" id="arrosage-plante"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                    <label for="arrosage-plante" class="block mb-2 font-medium" >Arrosage</label>
+                    
+                    <select  id="arrosage-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                        <option value="">Choisir une fréquence d'arrosage</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                        <option value="Fréquent">Fréquent</option>
+                    </select>
+
                 </div>
 
                 <div>
-                    <label for="quantite-plante" class="block mb-2 font-medium">Quantité</label>
+                    <label for="quantite-plante" class="block mb-2 font-medium" >Quantité</label>
                     <input type="number" id="quantite-plante" min="0"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
                 <div>
-                    <label for="prix-plante" class="block mb-2 font-medium">Prix (DH)</label>
-                    <input type="number" id="prix-plante" min="0" step="0.01"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                    <label for="prix-plante" class="block mb-2 font-medium" >Prix (DH)</label>
+                    <input type="number" id="prix-plante" min="0" step="0"
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
                 <div>
-                    <label for="image-plante" class="block mb-2 font-medium">URL de l'image</label>
+                    <label for="image-plante" class="block mb-2 font-medium" >URL de l'image</label>
                     <input type="url" id="image-plante"
-                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
-                        required>
+                        class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
+                <input type="text" id="message-error">
 
                 <div class="col-span-2 mt-3">
                     <button type="submit" id="bouton-enregistrer"

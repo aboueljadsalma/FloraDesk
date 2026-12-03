@@ -1,3 +1,5 @@
+let plantes = [];
+console.log(plantes)
 
 async function recupererPlantes() {
     try {
@@ -15,12 +17,18 @@ async function recupererPlantes() {
         return [];
     }
 }
+async function data() {
+    plantes = await recupererPlantes();
+    afficherPlantes();
+}
+
+data();
 
 const conteneurCartes = document.querySelector('#conteneur-plantes');
 const modeleCarte = document.querySelector('#modele-plante');
 
-async function afficherPlantes() {
-    const plantes = await recupererPlantes();
+function afficherPlantes() {
+    conteneurCartes.innerHTML = '';
 
     plantes.forEach(plante => {
         const copieCarte = modeleCarte.content.cloneNode(true);
@@ -43,4 +51,42 @@ async function afficherPlantes() {
     });
 }
 
-afficherPlantes();
+const ajout = document.querySelector('#bouton-ajouter');
+const formulaire =document.querySelector('#section-formulaire');
+const fermeture = document.querySelector('#bouton-fermer');
+const add = document.querySelector('#bouton-enregistrer');
+const nomP =document.getElementById('nom-plante');
+const nomS =document.querySelector('#nom-scientifique');
+const catégorie = document.querySelector('#categorie-plante');
+const exposition = document.querySelector('#exposition-plante');
+const arrosage = document.querySelector('#arrosage-plante');
+const quantité = document.querySelector('#quantite-plante');
+const prix =document.querySelector('#prix-plante');
+const urlIm =document.querySelector('#image-plante')
+
+
+
+ajout.addEventListener("click", function(){
+    formulaire.classList.remove('hidden');
+    formulaire.classList.add('flex');
+});
+
+fermeture.addEventListener("click", function(){
+    formulaire.classList.add('hidden');
+});
+
+add.addEventListener("click",()=>{
+    let plante = {
+        id: Date.now(),
+        name: nomP.value,
+        scientificName:nomS.value,
+        category: catégorie.value,
+        exposition:exposition.value,
+        watering :arrosage.value,
+        quantity :quantité.value,
+        price :prix.value,
+        image :urlIm.value,
+    };
+    plantes.unshift(plante);
+    afficherPlantes();
+});
