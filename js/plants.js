@@ -58,6 +58,7 @@ function afficherPlantes() {
     }
 
     conteneurCartes.appendChild(copieCarte);
+    kpis();
   });
 }
 btnAnnuler.addEventListener("click", () => {
@@ -138,4 +139,23 @@ function regex(nomP, nomS, prix, quantité) {
   } else {
     return true;
   }
+}
+
+
+const références =document.querySelector('#total-references');
+const stock =document.querySelector('#quantite-totale');
+const shifr =document.querySelector('#valeur-totale');
+
+function kpis(){
+    const ref =plantes.filter(pln => pln.quantity >0 ).length;
+    références.textContent=ref;
+    const stk =plantes.reduce((total , pln) => total + pln.quantity ,0);
+    stock.textContent=stk;
+    
+    const value = plantes.reduce((total ,pln) => total + (pln.quantity * pln.price),0);
+    const formattedMAD = new Intl.NumberFormat("fr-MA", {
+        style: "currency",
+        currency: "MAD",
+    }).format(value);
+    shifr.textContent=formattedMAD;
 }
