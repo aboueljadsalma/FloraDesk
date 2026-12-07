@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk - Gestion de pépinière</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/plants.js" defer></script>
+    <script type="module" src="js/main.js" defer></script>
 </head>
 
 <body class="min-h-screen bg-green-50 text-gray-800">
@@ -62,7 +62,11 @@
                     <p class="text-gray-500 mt-1">Résumé de votre pépinière</p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-5">
+                <div class="grid grid-cols-4 gap-5">
+                    <article class="bg-white p-6 rounded-xl shadow-sm">
+                        <p class="text-gray-500">Les references du plantes</p>
+                        <h3 id="P-references" class="text-3xl font-bold text-green-800 mt-3">0</h3>
+                    </article>
 
                     <article class="bg-white p-6 rounded-xl shadow-sm">
                         <p class="text-gray-500">Total des références</p>
@@ -151,6 +155,7 @@
                         <input type="text"id="ville" placeholder="Entrez le nom d'une ville" class="flex-1 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
 
                         <button type="submit"
+                            id="btnrechrche"
                             class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
                             Rechercher
                         </button>
