@@ -1,14 +1,53 @@
 import { recupererPlantes } from "./data.js";
-import { afficherPlantes } from "./ui.js";
-import {kpis ,regex} from "./validation.js"
+import { getcoorednn, getweather } from "./meteo.js";
+import { afficherPlantes, kpis, displayMeteo } from "./ui.js";
+import { regex } from "./validation.js";
+import {combineFilters} from "./filters.js"
+const nameOfcity = document.querySelector("#ville");
+const submit = document.querySelector("#btnrechrche");
+
+submit.addEventListener("click", async () => {
+  const resultat = document.querySelector("#resultatMeteo");
+
+  if (!nameOfcity.value.trim()) {
+    resultat.textContent = "Veuillez entrer une ville";
+    return;
+  }
+
+  resultat.textContent = "Chargement...";
+
+  const city = await getcoorednn(nameOfcity.value.trim());
+
+  if (!city) {
+    resultat.textContent = "Ville introuvable";
+    return;
+  }
+
+  const data = await getweather(city.latitude, city.longitude);
+
+  if (!data) {
+    resultat.textContent = "Erreur de récupération des données";
+    return;
+  }
+
+ const meteodata = {
+  temperature: data.current.temperature_2m,
+  wind: data.current.wind_speed_10m,
+  precipitation: data.current.precipitation,
+};
+
+displayMeteo(meteodata, city.name);
+});
+
+
 // buttons
 const btnAnnuler = document.querySelector("#bouton-annuler");
 const btnConfirmer = document.querySelector("#bouton-confirmer");
 
-// formulaire 
+// formulaire
 const ajout = document.querySelector("#bouton-ajouter");
 const formulaire = document.querySelector("#section-formulaire");
-const form = document.querySelector(`#formulaire-plante`)
+const form = document.querySelector(`#formulaire-plante`);
 const fermeture = document.querySelector("#bouton-fermer");
 const add = document.querySelector("#bouton-enregistrer");
 const nomP = document.getElementById("nom-plante");
@@ -27,7 +66,7 @@ const titreFormulaire = document.querySelector("#titre-formulaire");
 
 // variables
 let plnSupprimer = null;
-let ismodifie=false
+let ismodifie = false;
 let idPlantModifier = null;
 
 //import data
@@ -57,21 +96,19 @@ fermeture.addEventListener("click", function () {
   msgError.textContent = "";
 });
 
-
 // // modification & supprission avec delegration
 conteneurCartes.addEventListener("click", (e) => {
   const btnclick = e.target.closest("button");
   if (!btnclick) return;
-  e.stopPropagation()
+  e.stopPropagation();
   let action = btnclick.dataset.action;
   // supprimer action
   if (action === "bouton-supprimer") {
     modal.classList.remove("hidden");
     let id = btnclick.dataset.id;
     plnSupprimer = id;
-    
   }
-    // modifier action
+  // modifier action
   if (action === "bouton-modifier") {
     let id = btnclick.dataset.id;
     const plante = plantes.find((pl) => String(pl.id) === String(id));
@@ -88,28 +125,25 @@ conteneurCartes.addEventListener("click", (e) => {
     formulaire.classList.remove("hidden");
     formulaire.classList.add("flex");
     add.textContent = "Enregistrer";
-    idPlantModifier=plante.id
-    ismodifie=true
+    idPlantModifier = plante.id;
+    ismodifie = true;
   }
-
 });
-  btnAnnuler.addEventListener("click", () => {
+btnAnnuler.addEventListener("click", () => {
   modal.classList.add("hidden");
   plnSupprimer = null;
-  return
+  return;
 });
-    btnConfirmer.addEventListener("click", () => {
-      plantes = plantes.filter((pln) => String(pln.id) !== String(plnSupprimer));
-      afficherPlantes(plantes);
-      kpis(plantes);
-      modal.classList.add("hidden");
-      plnSupprimer = null;
-      return
-    });
+btnConfirmer.addEventListener("click", () => {
+  plantes = plantes.filter((pln) => String(pln.id) !== String(plnSupprimer));
+  afficherPlantes(plantes);
+  kpis(plantes);
+  modal.classList.add("hidden");
+  plnSupprimer = null;
+  return;
+});
 
-
-
- // ajoute plante event *
+// ajoute plante event *
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -118,7 +152,7 @@ form.addEventListener("submit", (e) => {
       nomP.value,
       nomS.value,
       prix.value,
-      quantité.value
+      quantité.value,
     );
     return;
   }
@@ -127,7 +161,7 @@ form.addEventListener("submit", (e) => {
 
   if (ismodifie && idPlantModifier !== null) {
     const indexPl = plantes.findIndex(
-      pl => String(pl.id) === String(idPlantModifier)
+      (pl) => String(pl.id) === String(idPlantModifier),
     );
 
     if (indexPl === -1) return;
@@ -145,7 +179,6 @@ form.addEventListener("submit", (e) => {
     };
 
     plantes[indexPl] = obj;
-
   } else {
     const nouvellePlante = {
       id: Date.now(),
@@ -174,3 +207,4 @@ form.addEventListener("submit", (e) => {
   titreFormulaire.textContent = "Ajouter une plante";
   add.textContent = "Ajouter";
 });
+
