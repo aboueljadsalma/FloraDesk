@@ -1,3 +1,9 @@
+const références = document.querySelector("#total-references");
+const stock = document.querySelector("#quantite-totale");
+const shifr = document.querySelector("#valeur-totale");
+const statue = document.querySelector("#P-references");
+
+
 export function afficherPlantes(arr) {
   const conteneurCartes = document.querySelector("#conteneur-plantes");
   conteneurCartes.innerHTML = "";
@@ -56,4 +62,64 @@ export function afficherPlantes(arr) {
     conteneurCartes.append(copieCarte)
      
   })
+}
+
+export function kpis(plantes) {
+  const ref = plantes.reduce((pln, type) => {
+    if (!pln.includes(type.category)) {
+      pln.push(type.category);
+    }
+    return pln;
+  }, []);
+  statue.textContent = ref.length;
+
+  const refT = plantes.filter((pln) => pln.quantity > 0).length;
+  références.textContent = refT;
+  const stk = plantes.reduce((total, pln) => total + pln.quantity, 0);
+  stock.textContent = stk;
+
+  const value = plantes.reduce((total, pln) => total + pln.quantity * pln.price,0,);
+  const formattedMAD = new Intl.NumberFormat("fr-MA", {
+    style: "currency",
+    currency: "MAD",
+  }).format(value);
+  shifr.textContent = formattedMAD;
+}
+
+export function displayMeteo(data, ville) {
+  const element = document.querySelector("#resultatMeteo");
+  
+
+  element.innerHTML = `
+    <div class="mt-6 bg-white p-5 rounded-xl shadow-sm">
+
+      <h3 class="text-lg font-bold text-green-950 mb-4">
+        ${ville}
+      </h3>
+
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <p class="text-4xl font-bold text-green-800">
+            ${data.temperature}°C
+          </p>
+
+          <p class="text-sm text-gray-500 mt-2">
+            État du ciel
+          </p>
+        </div>
+
+      </div>
+
+      <div class="flex justify-between border-t pt-4">
+        <p class="text-sm text-gray-600">
+          Vent : ${data.wind} km/h
+        </p>
+
+        <p class="text-sm text-gray-600">
+          Pluie : ${data.precipitation} mm
+        </p>
+      </div>
+
+    </div>
+  `;
 }
