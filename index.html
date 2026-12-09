@@ -5,64 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk - Gestion de pépinière</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script type="module" src="js/main.js" defer></script>
+    <script type="module" src="./js/main.js" defer></script>
 </head>
 
 <body class="min-h-screen bg-green-50 text-gray-800">
 
     <div class="flex min-h-screen">
 
-        <aside class="fixed top-0 left-0 w-64 h-screen bg-green-900 text-white p-6 flex flex-col">
+        <aside class="fixed top-0 left-0 w-20 md:w-64 h-screen bg-green-900 text-white p-3 md:p-6 flex flex-col">
 
             <div class="text-center mb-8">
-                <img src="./assets/img/logo.png" alt="FloraDesk" class="w-32 h-auto mx-auto">
-                <p class="text-sm text-green-200 mt-2">
+                <img src="./assets/img/logo.png" alt="FloraDesk" class="w-12 md:w-32 h-auto mx-auto">
+                <p class="hidden md:block text-sm text-green-200 mt-2">
                     Cultivons un avenir vert
                 </p>
             </div>
 
             <nav class="flex flex-col gap-3">
-                <a href="#vue-generale" class="bg-green-700 p-3 rounded-lg font-semibold">
-                    Vue générale
+                <a href="#vue-generale" class="bg-green-700 p-3 rounded-lg font-semibold text-center md:text-left text-xs md:text-base">
+                    <span class="md:hidden">Vue</span>
+                    <span class="hidden md:inline">Vue générale</span>
                 </a>
 
-                <a href="#inventaire" class="p-3 rounded-lg hover:bg-green-800">
+                <a href="#inventaire" class="p-3 rounded-lg hover:bg-green-800 text-center md:text-left text-xs md:text-base">
                     Inventaire
                 </a>
 
-                <a href="#meteo" class="p-3 rounded-lg hover:bg-green-800">
+                <a href="#meteo" class="p-3 rounded-lg hover:bg-green-800 text-center md:text-left text-xs md:text-base">
                     Météo
                 </a>
             </nav>
 
-            <div class="mt-auto text-sm text-green-200">
+            <div class="hidden md:block mt-auto text-sm text-green-200">
                 Gestion de pépinière
             </div>
 
         </aside>
 
-        <main class="flex-1 p-8 ml-64">
+        <main class="flex-1 p-4 md:p-8 ml-20 md:ml-64 min-w-0">
 
-            <header class="flex items-center justify-between mb-8">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
-                    <h1 class="text-3xl font-bold text-green-950">FloraDesk</h1>
+                    <h1 class="text-2xl md:text-3xl font-bold text-green-950">FloraDesk</h1>
                     <p class="text-gray-500 mt-1">Bienvenue dans votre espace de gestion</p>
                 </div>
 
                 <button id="bouton-ajouter"
-                    class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800">
+                    class="bg-green-700 text-white px-5 py-3 rounded-lg hover:bg-green-800 w-full sm:w-auto">
                     Ajouter une plante
                 </button>
             </header>
 
-            <section id="vue-generale" class="mb-12 scroll-mt-8">
+            <section id="vue-generale" class="mb-12">
 
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold text-green-950">Vue générale</h2>
                     <p class="text-gray-500 mt-1">Résumé de votre pépinière</p>
                 </div>
 
-                <div class="grid grid-cols-4 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
                     <article class="bg-white p-6 rounded-xl shadow-sm">
                         <p class="text-gray-500">Les references du plantes</p>
                         <h3 id="P-references" class="text-3xl font-bold text-green-800 mt-3">0</h3>
@@ -87,7 +88,7 @@
 
             </section>
 
-            <section id="inventaire" class="mb-12 scroll-mt-8">
+            <section id="inventaire" class="mb-12">
 
                 <div class="flex items-center justify-between mb-6">
                     <div>
@@ -96,40 +97,40 @@
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="bg-white p-4 md:p-6 rounded-xl shadow-sm">
 
-                    <div class="flex gap-4 mb-6">
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
 
                         <input
-                            type="search"
-                            id="recherche"
-                            placeholder="Rechercher une plante..."
-                            class="flex-1 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
+                            type="search" id="recherche" placeholder="Rechercher une plante..." class="w-full md:flex-1 min-w-0 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
                         >
 
                         <select
-                            id="filtre-categorie"
-                            class="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
+                            id="filtre-categorie" class="w-full md:w-auto border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600"
                         >
                             <option value="">Toutes les catégories</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
                             <option value="Aromatique">Aromatique</option>
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+
                         </select>
 
-                        <select id="tri" class="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                        <select id="tri" class="w-full md:w-auto border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                             <option value="">Trier par</option>
                             <option value="nom-croissant">Nom A - Z</option>
                             <option value="nom-decroissant">Nom Z - A</option>
                             <option value="prix-croissant">Prix croissant</option>
                             <option value="prix-decroissant">Prix décroissant</option>
-                            <option value="quantite">Quantité</option>
+                            <option value="quantite-croissant">Quantité croissant</option>
+                            <option value="quantite-decroissant">Quantité décroissant</option>
+
                         </select>
 
                     </div>
 
-                    <div id="conteneur-plantes" class="grid grid-cols-3 gap-6">
+                    <div id="conteneur-plantes" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
                     </div>
 
@@ -142,41 +143,40 @@
             </section>
 
             <section id="meteo" class="scroll-mt-8">
-
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold text-green-950">Météo</h2>
-                    <p class="text-gray-500 mt-1">Consultez les conditions météorologiques</p>
+                    <p class="text-gray-500 mt-1">
+                        Consultez les conditions météorologiques de votre ville
+                    </p>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl shadow-sm">
+                <div class="bg-white p-4 md:p-6 rounded-xl shadow-sm">
+                    <div id="formulaire-meteo" class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="ville" placeholder="Entrez le nom d'une ville" class="w-full flex-1 min-w-0 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
 
-                    <form id="formulaire-meteo" class="flex gap-3">
-
-                        <input type="text"id="ville" placeholder="Entrez le nom d'une ville" class="flex-1 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
-
-                        <button type="submit"
-                            id="btnrechrche"
-                            class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800">
+                        <button type="button" id="btnrechrche" class="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800 w-full sm:w-auto">
                             Rechercher
                         </button>
+                    </div>
 
-                    </form>
+                    <div id="resultatMeteo" class="mt-6">
 
-                    <div id="resultat-meteo" class="mt-6"></div>
+                    </div>
                 </div>
             </section>
+
         </main>
-    
+
     </div>
 
     <section id="section-formulaire"
-        class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-6">
+        class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center p-3 sm:p-6">
 
-        <div class="bg-white rounded-xl p-8 w-full max-w-xl">
+        <div class="bg-white rounded-xl p-4 sm:p-8 w-full max-w-xl max-h-[90vh] overflow-y-auto">
 
             <div class="flex items-center justify-between mb-6">
 
-                <h2 id="titre-formulaire" class="text-2xl font-bold text-green-950">
+                <h2 id="titre-formulaire" class="text-xl sm:text-2xl font-bold text-green-950">
                     Ajouter une plante
                 </h2>
 
@@ -187,18 +187,18 @@
 
             </div>
 
-            <form id="formulaire-plante" class="grid grid-cols-2 gap-4">
+            <form id="formulaire-plante" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                 <input type="hidden" id="identifiant-plante">
 
-                <div class="col-span-2">
+                <div class="col-span-1 sm:col-span-2">
                     <label for="nom-plante" class="block mb-2 font-medium ">Nom de la plante</label>
                     <input type="text" id="nom-plante"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
-                <div class="col-span-2">
-                    <label for="nom-scientifique" class="block mb-2 font-medium" >Nom scientifique</label>
+                <div class="col-span-1 sm:col-span-2">
+                    <label for="nom-scientifique" class="block mb-2 font-medium">Nom scientifique</label>
                     <input type="text" id="nom-scientifique"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
@@ -211,25 +211,25 @@
                         <option value="Aromatique">Aromatique</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
                         <option value="Succulente">Succulente</option>
-                        <option value="Aurnementale">Plante Ornementale</option>
+                        <option value="Plante ornementale">Plante Ornementale</option>
                     </select>
                 </div>
-                <div>
-                    <label for="exposition-plante" class="block mb-2 font-medium" >Exposition</label>
 
-                    <select id="exposition-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                <div>
+                    <label for="exposition-plante" class="block mb-2 font-medium">Exposition</label>
+
+                    <select id="exposition-plante" class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                         <option value="Plein soleil">Plein soleil</option>
                         <option value="Lumière indirecte">Lumière indirecte</option>
                         <option value="Mi-ombre">Mi-ombre</option>
-                         <option value="Ombre">Ombre</option>
-
+                        <option value="Ombre">Ombre</option>
                     </select>
                 </div>
 
                 <div>
-                    <label for="arrosage-plante" class="block mb-2 font-medium" >Arrosage</label>
-                    
-                    <select  id="arrosage-plante"class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
+                    <label for="arrosage-plante" class="block mb-2 font-medium">Arrosage</label>
+
+                    <select id="arrosage-plante" class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                         <option value="Faible">Faible</option>
                         <option value="Modéré">Modéré</option>
                         <option value="Fréquent">Fréquent</option>
@@ -238,25 +238,26 @@
                 </div>
 
                 <div>
-                    <label for="quantite-plante" class="block mb-2 font-medium" >Quantité</label>
+                    <label for="quantite-plante" class="block mb-2 font-medium">Quantité</label>
                     <input type="number" id="quantite-plante" min="0"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
                 <div>
-                    <label for="prix-plante" class="block mb-2 font-medium" >Prix (DH)</label>
+                    <label for="prix-plante" class="block mb-2 font-medium">Prix (DH)</label>
                     <input type="number" id="prix-plante" min="0" step="0"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
-                <div>
-                    <label for="image-plante" class="block mb-2 font-medium" >URL de l'image</label>
+                <div class="col-span-1 sm:col-span-2">
+                    <label for="image-plante" class="block mb-2 font-medium">URL de l'image</label>
                     <input type="url" id="image-plante"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
-                <p id="message-error" class="text-red-500 whitespace-nowrap"></p>
 
-                <div class="col-span-2 mt-3">
+                <p id="message-error" class="text-red-500 whitespace-nowrap col-span-1 sm:col-span-2"></p>
+
+                <div class="col-span-1 sm:col-span-2 mt-3">
                     <button type="submit" id="bouton-enregistrer"
                         class="w-full bg-green-700 text-white py-3 rounded-lg hover:bg-green-800">
                         Enregistrer
@@ -295,7 +296,7 @@
                     <p>Quantité : <span class="quantite-plante font-medium"></span></p>
                 </div>
 
-                <div class="flex items-center justify-between mt-5">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mt-5">
                     <p class="prix-plante text-lg font-bold text-green-800"></p>
 
                     <div class="flex gap-2">
@@ -319,13 +320,13 @@
 
     </template>
 
-    <div id="modal-confirmation" class="h-[10%] w-[35%] rounded-lg p-2 flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-200 bg-opacity-50 hidden ">
+    <div id="modal-confirmation" class="w-[90%] sm:w-[60%] md:w-[35%] rounded-lg p-4 flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-200 bg-opacity-50 hidden">
         <p>Êtes-vous sûr de vouloir supprimer cette plante ?</p>
-        <div class="flex justify-end gap-4">
-        <button id="bouton-annuler" class="bg-blue-200 rounded-sm">Annuler</button>
-        <button id="bouton-confirmer" class="bg-green-800 rounded-sm bg-opacity-50">Confirmer</button>
+        <div class="flex justify-end gap-4 mt-4">
+            <button id="bouton-annuler" class="bg-blue-200 rounded-sm px-3 py-2">Annuler</button>
+            <button id="bouton-confirmer" class="bg-green-800 rounded-sm bg-opacity-50 px-3 py-2">Confirmer</button>
+        </div>
     </div>
-    
 
 </body>
 </html>
