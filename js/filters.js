@@ -5,7 +5,7 @@
    }
    return arr.filter(pl=>pl.category===categorie)
 }
- function rechercheNom(arr,recherchevalue){
+ function searchbyName(arr,recherchevalue){
    if(recherchevalue===""){
     return arr
    }
