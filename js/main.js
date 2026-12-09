@@ -3,9 +3,44 @@ import { getcoorednn, getweather } from "./meteo.js";
 import { afficherPlantes, kpis, displayMeteo } from "./ui.js";
 import { regex } from "./validation.js";
 import {combineFilters} from "./filters.js"
+
+
+
 const nameOfcity = document.querySelector("#ville");
 const submit = document.querySelector("#btnrechrche");
+// buttons
+const btnAnnuler = document.querySelector("#bouton-annuler");
+const btnConfirmer = document.querySelector("#bouton-confirmer");
 
+// formulaire
+const ajout = document.querySelector("#bouton-ajouter");
+const formulaire = document.querySelector("#section-formulaire");
+const form = document.querySelector(`#formulaire-plante`);
+const fermeture = document.querySelector("#bouton-fermer");
+const add = document.querySelector("#bouton-enregistrer");
+const nomP = document.getElementById("nom-plante");
+const nomS = document.querySelector("#nom-scientifique");
+const catégorie = document.querySelector("#categorie-plante");
+const exposition = document.querySelector("#exposition-plante");
+const arrosage = document.querySelector("#arrosage-plante");
+const quantité = document.querySelector("#quantite-plante");
+const prix = document.querySelector("#prix-plante");
+const urlIm = document.querySelector("#image-plante");
+const msgError = document.querySelector("#message-error");
+//containers & form
+const conteneurCartes = document.querySelector("#conteneur-plantes");
+const modal = document.querySelector("#modal-confirmation");
+const titreFormulaire = document.querySelector("#titre-formulaire");
+
+// variables
+let plnSupprimer = null;
+let ismodifie = false;
+let idPlantModifier = null;
+
+
+
+
+// meteo
 submit.addEventListener("click", async () => {
   const resultat = document.querySelector("#resultatMeteo");
 
@@ -40,34 +75,6 @@ displayMeteo(meteodata, city.name);
 });
 
 
-// buttons
-const btnAnnuler = document.querySelector("#bouton-annuler");
-const btnConfirmer = document.querySelector("#bouton-confirmer");
-
-// formulaire
-const ajout = document.querySelector("#bouton-ajouter");
-const formulaire = document.querySelector("#section-formulaire");
-const form = document.querySelector(`#formulaire-plante`);
-const fermeture = document.querySelector("#bouton-fermer");
-const add = document.querySelector("#bouton-enregistrer");
-const nomP = document.getElementById("nom-plante");
-const nomS = document.querySelector("#nom-scientifique");
-const catégorie = document.querySelector("#categorie-plante");
-const exposition = document.querySelector("#exposition-plante");
-const arrosage = document.querySelector("#arrosage-plante");
-const quantité = document.querySelector("#quantite-plante");
-const prix = document.querySelector("#prix-plante");
-const urlIm = document.querySelector("#image-plante");
-const msgError = document.querySelector("#message-error");
-//containers & form
-const conteneurCartes = document.querySelector("#conteneur-plantes");
-const modal = document.querySelector("#modal-confirmation");
-const titreFormulaire = document.querySelector("#titre-formulaire");
-
-// variables
-let plnSupprimer = null;
-let ismodifie = false;
-let idPlantModifier = null;
 
 //import data
 let plantes = await recupererPlantes();
@@ -143,7 +150,7 @@ btnConfirmer.addEventListener("click", () => {
   return;
 });
 
-// ajoute plante event *
+// ajoute et modifier plante event 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -208,3 +215,24 @@ form.addEventListener("submit", (e) => {
   add.textContent = "Ajouter";
 });
 
+
+
+/// events filters recherche
+const searchInput = document.querySelector("#recherche");
+const categorySelect = document.querySelector("#filtre-categorie");
+const sortSelect = document.querySelector("#tri");
+let searchValue = "";
+let category = "";
+let sortvalue = "";
+searchInput.addEventListener("input", (event) => {
+    searchValue = event.target.value.trim();
+    afficherPlantes(combineFilters(plantes,category,searchValue,sortvalue));
+});
+categorySelect.addEventListener("change", (event) => {
+    category = event.target.value;
+   afficherPlantes(combineFilters(plantes,category,searchValue,sortvalue));
+});
+sortSelect.addEventListener("change", (event) => {
+    sortvalue = event.target.value;
+    afficherPlantes(combineFilters(plantes,category,searchValue,sortvalue));
+});
