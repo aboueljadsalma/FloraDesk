@@ -1,8 +1,3 @@
-
-// plants kpi
-
-
-
 export function regex(nomP, nomS, prix, quantité) {
   const regexprix = /^\d+([.,]\d{1,2})?$/;
   const regexnom = /^[a-zA-Z À-ÿ\s-]+$/;
@@ -19,5 +14,3 @@ export function regex(nomP, nomS, prix, quantité) {
     return true;
   }
 }
-
-

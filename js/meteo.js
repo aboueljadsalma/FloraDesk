@@ -1,4 +1,3 @@
-
 export async function getcoorednn(city) {
   try {
     const res = await fetch(

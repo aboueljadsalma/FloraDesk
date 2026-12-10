@@ -22,7 +22,7 @@
             </div>
 
             <nav class="flex flex-col gap-3">
-                <a href="#vue-generale" class="bg-green-700 p-3 rounded-lg font-semibold text-center md:text-left text-xs md:text-base">
+                <a href="#vue-generale" class="p-3 rounded-lg hover:bg-green-800 text-center md:text-left text-xs md:text-base">
                     <span class="md:hidden">Vue</span>
                     <span class="hidden md:inline">Vue générale</span>
                 </a>
@@ -242,10 +242,10 @@
                     <input type="number" id="quantite-plante" min="0"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
-
+                
                 <div>
                     <label for="prix-plante" class="block mb-2 font-medium">Prix (DH)</label>
-                    <input type="number" id="prix-plante" min="0" step="0"
+                    <input type="number" id="prix-plante" min="0" step="0.01"
                         class="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-600">
                 </div>
 
@@ -319,8 +319,7 @@
         </article>
 
     </template>
-
-    <div id="modal-confirmation" class="w-[90%] sm:w-[60%] md:w-[35%] rounded-lg p-4 flex-col absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-200 bg-opacity-50 hidden">
+    <div id="modal-confirmation" class="w-[90%] sm:w-[60%] md:w-[35%] rounded-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gray-200 bg-opacity-50 hidden">
         <p>Êtes-vous sûr de vouloir supprimer cette plante ?</p>
         <div class="flex justify-end gap-4 mt-4">
             <button id="bouton-annuler" class="bg-blue-200 rounded-sm px-3 py-2">Annuler</button>
